@@ -1,0 +1,61 @@
+.register-form {
+  display: flex;
+  flex-direction: column;
+  max-width: 1540px;
+  align-items: center;
+  padding-top: 60px;
+}
+
+.register-form__heading {
+  margin-bottom: 32px;
+}
+
+.register-form__inner {
+  width: 100%;
+  max-width: 650px;
+}
+
+.register-form__group {
+  display: flex;
+  flex-direction: column;
+  margin-bottom: 28px;
+}
+
+.register-form__label {
+  font-weight: bold;
+  font-size: 20px;
+}
+
+.register-form__input {
+  width: 100%;
+  padding: 5px;
+  font-size: 18px;
+  border: 1px solid #000;
+  border-radius: 4px;
+}
+
+.register-form__btn {
+  width: 100%;
+  padding: 12px;
+  background: #000;
+  font-weight: bold;
+  border-radius: 6px;
+  border: none;
+  font-size: 22px;
+  color: #fff;
+  cursor: pointer;
+  margin-top: 10px;
+  margin-bottom: 30px;
+}
+
+.register-form__link {
+  text-decoration: none;
+  display: flex;
+  justify-content: center;
+  color: #43A4F3;
+  font-size: 17px;
+}
+
+.register-form__error {
+  color: red;
+}

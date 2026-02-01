@@ -1,0 +1,46 @@
+.app {
+  height: 100%;
+  max-width: 1540px;
+  margin: 0 auto;
+}
+
+header {
+  background: #000;
+}
+
+.header__inner {
+  max-width: 1540px;
+  margin: 0 auto;
+  padding: 0 24px;
+  height: 70px;
+  display: flex;
+  justify-content: flex-start;
+  align-items: center;
+  gap: 60px;
+  flex-wrap: nowrap;
+}
+
+.header__inner a img {
+  max-width: 350px;
+  height: auto;
+  margin-left: 20px;
+}
+
+@media (max-width: 850px) {
+  .header__inner {
+    padding: 0 12px;
+    gap: 8px;
+    flex-wrap: nowrap;
+  }
+
+  .header__inner a img {
+    max-width: 230px;
+    height: auto;
+  }
+
+  .header__nav {
+    font-size: 14px;
+    white-space: nowrap;
+    gap: 30px;
+  }
+}
