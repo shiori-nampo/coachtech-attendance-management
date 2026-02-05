@@ -1,0 +1,137 @@
+.detail-form {
+  max-width: 1540px;
+  background: #F1F1F1;
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+
+.detail-form__inner {
+  width: 63%;
+  margin: 80px auto;
+}
+
+.detail-form__heading {
+  display: flex;
+  align-items: center;
+  font-size: 24px;
+  margin-bottom: 38px;
+}
+
+.detail-form__bar {
+  width: 6px;
+  height: 28px;
+  background: #000;
+  margin-right: 12px;
+}
+
+.detail-form__table {
+  width: 100%;
+  border-collapse: collapse;
+  background: #fff;
+  border-radius: 6px;
+}
+
+.detail-form__row {
+  border-bottom: 2px solid #F1F1F1;
+}
+
+.detail-form__header {
+  color: #676771;
+  font-size: 12px;
+  padding-left: 0px;
+  padding-right: 80px;
+}
+
+.detail-form__data {
+  font-size: 12px;
+  font-weight: bold;
+  display: flex;
+  gap: 100px;
+  align-items: center;
+  column-gap: 8px;
+  padding: 20px 0;
+}
+
+.detail-form__name {
+  margin-left: 4%;
+}
+
+.detail-form__year {
+  margin-left: 3%;
+}
+
+.detail-form__month {
+  padding-left: 49%;
+}
+
+.detail-form__time, .detail-form__break, .detail-form__remarks {
+  border: 1px solid #ddd;
+  border-radius: 4px;
+  padding: 2px 15px;
+}
+
+.detail-form__remarks {
+  width:72%;
+  height:50px;
+  font-size: 14px;
+  padding: 12px 16px;
+}
+
+.input-right {
+  margin-left: 24%;
+}
+
+.time-bar {
+  margin-left: 18%;
+  font-size: 18px;
+  font-weight: lighter;
+}
+
+@media(max-width:850px) {
+  .input-right {
+    margin-left: 16%;
+  }
+
+  .detail-form__remarks {
+    width: 88%;
+  }
+
+  .detail-form__error {
+    font-size: 6px;
+  }
+}
+
+.detail-form__button {
+  display: flex;
+  justify-content: flex-end;
+}
+
+.detail-form__btn {
+  background: #000;
+  color: #fff;
+  font-size: 20px;
+  border: none;
+  border-radius: 4px;
+  padding: 4px 34px;
+  font-weight: bold;
+  display: flex;
+  margin-top: 30px;
+}
+
+.detail-form__error {
+  color: red;
+  font-size: 10px;
+  
+}
+
+.detail-form__time::-webkit-calendar-picker-indicator,
+.detail-form__break::-webkit-calendar-picker-indicator {
+  display: none;
+}
+
+
+
+
+
+

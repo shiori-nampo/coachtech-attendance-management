@@ -1,0 +1,67 @@
+.attendance-form {
+  max-width: 1540px;
+  background: #F1F1F1;
+  min-height: calc(100vh - 70px);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+
+
+.attendance-form__inner {
+  margin: 0 auto;
+  align-items: center;
+  display: flex;
+  flex-direction: column;
+}
+
+.attendance-form__status {
+  color: #676771;
+  background: #AFB5B7;
+  border: none;
+  border-radius: 16px;
+  display: inline-block;
+  font-weight: bold;
+  padding: 6px 18px;
+  font-size: 14px;
+  margin-top: -200px;
+  margin-bottom: 26px;
+}
+
+.current-date {
+  font-size: 32px;
+  margin-bottom: 30px;
+}
+
+.current-time {
+  font-weight: bold;
+  font-size: 52px;
+  margin-bottom: 50px;
+}
+
+
+.attendance-form__btns {
+  display: flex;
+  justify-content: space-between;
+  gap: 50px;
+}
+
+.attendance-form__btn {
+  font-size: 24px;
+  font-weight: bold;
+  border: none;
+  border-radius: 16px;
+}
+
+.attendance-btn {
+  color: #fff;
+  background: #000;
+  padding: 14px 60px;
+}
+
+.break-btn {
+  color: #000;
+  background: #fff;
+  padding: 14px 56px;
+}

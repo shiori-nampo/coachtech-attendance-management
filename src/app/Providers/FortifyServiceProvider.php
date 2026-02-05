@@ -21,7 +21,6 @@ class FortifyServiceProvider extends ServiceProvider
      */
     public function register(): void
     {
-        $this->app->singleton(FortifyLoginRequest::class,MyCustomLoginRequest::class);
     }
 
     /**
@@ -46,10 +45,13 @@ class FortifyServiceProvider extends ServiceProvider
 
     Fortify::authenticateUsing(function (Request $request) {
 
-        $user = \App\Models\User::where('email,$request->email')->first();
+        $request->validate(
+            app(\App\Http\Requests\LoginRequest::class)->rules(),
+            app(\App\Http\Requests\LoginRequest::class)->messages()
+        );
 
-        if ($user && \Hash::check($request->password, $user->password)) {
-            return $user;
+        if (Auth::attempt($request->only('email','password'))) {
+            return Auth::user();
         }
 
         throw ValidationException::withMessages([

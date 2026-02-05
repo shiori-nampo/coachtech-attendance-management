@@ -16,10 +16,9 @@ class CreateApplicationsTable extends Migration
         Schema::create('applications', function (Blueprint $table) {
             $table->id();
             $table->foreignId('attendance_id')->constrained()->cascadeOnDelete();
-            $table->datetime('request_clock_in');
-            $table->datetime('request_clock_out')->nullable();
-            $table->string('remarks',100);
+            $table->foreignId('user_id')->constrained()->cascadeOnDelete();
             $table->string('status',100);
+            $table->json('requested_data');
             $table->timestamps();
         });
     }

@@ -14,16 +14,50 @@ header {
   padding: 0 24px;
   height: 70px;
   display: flex;
-  justify-content: flex-start;
+  justify-content: space-between;
   align-items: center;
-  gap: 60px;
-  flex-wrap: nowrap;
 }
 
 .header__inner a img {
-  max-width: 350px;
+  max-width: 150px;
   height: auto;
   margin-left: 20px;
+  display: flex;
+  align-items: center;
+}
+
+.header-nav {
+  margin-left: auto;
+}
+
+.header-nav ul {
+  display: flex;
+  justify-content: flex-end;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  gap: 40px;
+}
+
+.header-nav a {
+  text-decoration: none;
+  color: #fff;
+  cursor: pointer;
+  font-size: 22px;
+  font-weight: bold;
+}
+
+.logout__btn {
+  background: none;
+  border: none;
+  color: #fff;
+  cursor: pointer;
+  font-size: 22px;
+  line-height: 1;
+  padding: 0;
+  margin-right: 26px;
+  margin-left: 42px;
+  font-weight: bold;
 }
 
 @media (max-width: 850px) {
@@ -38,9 +72,20 @@ header {
     height: auto;
   }
 
-  .header__nav {
-    font-size: 14px;
-    white-space: nowrap;
+  .header-nav ul{
     gap: 30px;
+    margin-left: 30px;
+    margin-right: 0;
+  }
+
+  .header-nav a {
+    font-size: 18px;
+  }
+
+  .logout__btn {
+    font-size: 18px;
+    margin-right: 10px;
   }
 }
+
+
