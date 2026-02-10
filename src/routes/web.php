@@ -3,6 +3,8 @@
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\AttendanceController;
 use Illuminate\Support\Facades\Auth;
+use App\Http\Controllers\RequestController;
+use App\Http\Controllers\AdminAttendanceController;
 
 
 /*
@@ -15,6 +17,11 @@ use Illuminate\Support\Facades\Auth;
 | contains the "web" middleware group. Now create something great!
 |
 */
+
+
+Route::get('/admin/login',function() {
+    return view('admin.login');
+  })->name('admin.login');
 
 
 Route::middleware('auth')->group(function () {
@@ -36,5 +43,13 @@ Route::middleware('auth')->group(function () {
   Route::patch('/attendance/detail/{id}',[AttendanceController::class,'update'])->name('attendance.update');
 
   Route::post('/attendance/detail/{id}',[AttendanceController::class,'update']);
+
+  Route::get('/stamp_correction_request/list',[RequestController::class,'index'])->name('requests.index');
+
+
+
+  Route::get('/admin/attendance/list',[AdminAttendanceController::class,'index'])->name('admin.index');
+
+  Route::get('/admin/attendance/{id}',[AdminAttendanceController::class,'show'])->name('admin.show');
 
 });

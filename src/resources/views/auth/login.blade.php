@@ -1,4 +1,4 @@
-@extends('layouts.app')
+@extends('layouts.auth')
 
 @section('css')
 <link rel="stylesheet" href="{{ asset('css/auth/login.css') }}"/>
@@ -12,7 +12,7 @@
       @csrf
       <div class="login-form__group">
         <label class="login-form__label" for="email">メールアドレス</label>
-        <input class="login-form__input" type="email" name="email" id="email" value="">
+        <input class="login-form__input" type="email" name="email" id="email" value="{{ old('email') }}">
         <p class="login-form__error">
           @error('email')
           {{ $message }}

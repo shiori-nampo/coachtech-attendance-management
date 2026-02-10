@@ -29,13 +29,17 @@
           <th class="detail-form__header">出勤・退勤</th>
           <td class="detail-form__data">
             @if ($isEditable)
-            <input class="detail-form__time input-left" type="time" name="clock_in" value="{{ $attendance->clock_in->format('H:i') }}">
-            <span class="time-bar">~</span>
-            <input class="detail-form__time input-right" type="time" name="clock_out" value="{{ optional($attendance->clock_out)->format('H:i') }}">
+              <div class="input-group">
+                <input class="detail-form__time" type="time" name="clock_in" value="{{ $attendance->clock_in->format('H:i') }}">
+                <span class="time-bar">~</span>
+                <input class="detail-form__time input-right" type="time" name="clock_out" value="{{ optional($attendance->clock_out)->format('H:i') }}">
+              </div>
             @else
-              {{ $attendance->clock_in->format('H:i') }}
-              ~
-              {{ optional($attendance->clock_out)->format('H:i') }}
+              <div class="input-group">
+                <span class="detail-form__text left-text">{{ $attendance->clock_in->format('H:i') }}</span>
+                <span class="time-bar">~</span>
+                <span class="detail-form__text right-text">{{ optional($attendance->clock_out)->format('H:i') }}</span>
+              </div>
             @endif
 
             @error('clock_time')
@@ -46,19 +50,34 @@
 
         @php
           $firstBreak = $attendance->breakTimes[0] ?? null;
+
+          $requestedBreaks = $attendance->application->requested_data['breaks'] ?? [];
+          $requestedFirstBreak = $requestedBreaks[0] ?? null;
         @endphp
 
         <tr class="detail-form__row">
           <th class="detail-form__header">休憩</th>
           <td class="detail-form__data">
             @if ($isEditable)
-              <input class="detail-form__break input-left" type="time" name="breaks[0][start]" value="{{ optional($firstBreak?->start_time)->format('H:i') }}">
-              <span class="time-bar">~</span>
-              <input class="detail-form__break input-right" type="time" name="breaks[0][end]" value="{{ optional($firstBreak?->finish_time)->format('H:i') }}">
+              <div class="input-group">
+                <input class="detail-form__break input-left" type="time" name="breaks[0][start]" value="{{ old('breaks.0.start',optional($firstBreak?->start_time)->format('H:i')) }}">
+                <span class="time-bar">~</span>
+                <input class="detail-form__break input-right" type="time" name="breaks[0][end]" value="{{ old('breaks.0.end', optional($firstBreak?->finish_time)->format('H:i')) }}">
+              </div>
+            @elseif ($attendance->application && $requestedFirstBreak)
+              <div class="input-group">
+                <span class="detail-form__text">{{ $requestedFirstBreak['start'] ?? '' }}</span>
+                <span class="time-bar">~</span>
+                <span class="detail-form__text">{{ $requestedFirstBreak['end'] ?? '' }}</span>
+              </div>
+            @elseif ($firstBreak)
+              <div class="input-group">
+                <span class="detail-form__text">{{ $firstBreak->start_time->format('H:i') }}</span>
+                <span class="time-bar">~</span>
+                <span class="detail-form__text">{{ $firstBreak->finish_time->format('H:i') }}</span>
+              </div>
             @else
-              {{ optional($firstBreak?->start_time)->format('H:i') }}
-              ~
-              {{ optional($firstBreak?->finish_time)->format('H:i') }}
+            <span>-</span>
             @endif
 
             @error('break_time')
@@ -69,6 +88,9 @@
 
         @php
           $secondBreak = $attendance->breakTimes[1] ?? null;
+
+          $requestedBreaks = $attendance->application->requested_data['breaks'] ?? [];
+          $requestedSecondBreak = $requestedBreaks[1] ?? null;
         @endphp
 
         @if ($isEditable || $secondBreak)
@@ -76,12 +98,24 @@
           <th class="detail-form__header">休憩2</th>
           <td class="detail-form__data">
             @if ($isEditable)
-            <input class="detail-form__break input-left" type="time" name="breaks[1][start]" value="{{ optional($secondBreak?->start_time)->format('H:i') }}"><span class="time-bar">~</span>
-            <input class="detail-form__break input-right" type="time" name="breaks[1][end]" value="{{ optional($secondBreak?->finish_time)->format('H:i') }}">
+            <div class="input-group">
+              <input class="detail-form__break input-left" type="time" name="breaks[1][start]" value="{{ optional($secondBreak?->start_time)->format('H:i') }}"><span class="time-bar">~</span>
+              <input class="detail-form__break input-right" type="time" name="breaks[1][end]" value="{{ optional($secondBreak?->finish_time)->format('H:i') }}">
+            </div>
+            @elseif ($attendance->application && $requestedSecondBreak)
+              <div class="input-group">
+                <span class="detail-form__text">{{ $requestedSecondBreak['start'] }}</span>
+                <span class="time-bar">~</span>
+                <span class="detail-form__text">{{ optional($secondBreak?->finish_time)->format('H:i') }}</span>
+              </div>
+            @elseif ($firstBreak)
+              <div class="input-group">
+                <span class="detail-form__text">{{ $firstBreak->start_time->format('H:i') }}</span>
+                <span class="time-bar">~</span>
+                <span class="detail-form__text">{{ $firstBreak->finish_time->format('H:i') }}</span>
+              </div>
             @else
-              {{ optional($secondBreak?->start_time)->format('H:i') }}
-              <span class="time-bar">~</span>
-              {{ optional($secondBreak?->finish_time)->format('H:i') }}
+              <span>-</span>
             @endif
 
             @error('break_time')
@@ -93,12 +127,16 @@
         <tr class="detail-form__row">
           <th class="detail-form__header">備考</th>
           <td class="detail-form__data">
-            <textarea class="detail-form__remarks" type="text" name="remarks">
-              {{ old('remarks',optional($attendance->application)->requested_data['remarks'] ?? '' ) }}</textarea>
+            @if ($isEditable)
+              <textarea class="detail-form__remarks" type="text" name="remarks">{{ old('remarks')}}</textarea>
+            @else
+              <p class="detail-form__remarks-text">
+                {{ $attendance->application->requested_data['remarks'] ?? '' }}</p>
+            @endif
 
-          @error('remarks')
-          <p class="detail-form__error">{{ $message }}</p>
-          @enderror
+            @error('remarks')
+              <p class="detail-form__error">{{ $message }}</p>
+            @enderror
           </td>
         </tr>
       </table>
@@ -106,7 +144,7 @@
       @if ($isEditable)
       <button class="detail-form__btn" type="submit">修正</button>
       @else
-        <p class="detail-form__error">*承認待ちのため修正はできません。</p>
+        <p class="detail-form__message">*承認待ちのため修正はできません。</p>
       @endif
       </div>
     </form>

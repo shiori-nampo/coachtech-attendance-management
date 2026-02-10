@@ -79,11 +79,11 @@ header {
   }
 
   .header-nav a {
-    font-size: 18px;
+    font-size: 14px;
   }
 
   .logout__btn {
-    font-size: 18px;
+    font-size: 14px;
     margin-right: 10px;
   }
 }

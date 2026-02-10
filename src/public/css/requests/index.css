@@ -1,0 +1,90 @@
+.request-form {
+  max-width: 1540px;
+  display: flex;
+  flex-direction: column;
+  background: #F1F1F1;
+  min-height: calc(100vh - 70px);
+}
+
+.request-form__inner {
+  width: 63%;
+  margin: 80px auto;
+}
+
+.request-form__heading {
+  display: flex;
+  align-items: center;
+  font-size: 24px;
+  margin-bottom: 24px;
+}
+
+.request-form__bar {
+  width: 6px;
+  height: 28px;
+  background: #000;
+  margin-right: 18px;
+}
+
+.request-form__tab {
+  display: flex;
+  gap: 80px;
+  border-bottom: 1px solid #000;
+}
+
+.request-form__tab a {
+  text-decoration: none;
+  color: #000;
+  cursor: pointer;
+  font-weight: normal;
+}
+
+.request-form__tab a.active {
+  font-weight: bold;
+}
+
+.request-form__before,
+.request-form__after {
+  text-decoration: none;
+  color: #000;
+  margin: 20px 0 8px 42px;
+}
+
+.request-form__list {
+  background: #fff;
+  border-radius: 10px;
+  width: 100%;
+  margin-top: 40px;
+  min-height: 300px;
+}
+
+.request-form__table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.request-form__row {
+  border-bottom: 2px solid #F1F1F1;
+}
+
+.request-form__row:first-child {
+  border-bottom: 3px solid #F1F1F1;
+}
+
+.request-form__header {
+  font-size: 14px;
+  color: #676771;
+  font-weight: lighter;
+}
+
+.request-form__data {
+  font-size: 14px;
+  color: #676771;
+  text-align: center;
+  padding: 3px 16px;
+}
+
+.request-form__detail {
+  text-decoration: none;
+  color: #000;
+  font-weight: bold;
+}

@@ -1,4 +1,4 @@
-@extends('layouts.app')
+@extends('layouts.auth')
 
 @section('css')
 <link rel="stylesheet" href="{{ asset('css/auth/register.css') }}"/>
@@ -12,7 +12,7 @@
       @csrf
       <div class="register-form__group">
         <label class="register-form__label" for="name">名前</label>
-        <input class="register-form__input" type="text" name="name" id="name" value="">
+        <input class="register-form__input" type="text" name="name" id="name" value="{{ old('name') }}">
         <p class="register-form__error">
         @error('name')
         {{ $message }}
@@ -21,7 +21,7 @@
       </div>
       <div class="register-form__group">
         <label class="register-form__label" for="email">メールアドレス</label>
-        <input class="register-form__input" type="email" name="email" id="email" value="">
+        <input class="register-form__input" type="email" name="email" id="email" value="{{ old('email') }}">
         <p class="register-form__error">
         @error('email')
         {{ $message }}

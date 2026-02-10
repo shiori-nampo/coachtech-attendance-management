@@ -1,0 +1,97 @@
+.admin-content {
+  max-width: 1540px;
+  display: flex;
+  flex-direction: column;
+  background: #F1F1F1;
+  min-height: calc(100vh - 70px);
+}
+
+.admin-content__inner {
+  width: 63%;
+  margin: 80px auto;
+}
+
+.admin-content__heading {
+  display: flex;
+  align-items: center;
+  font-size: 24px;
+  margin-bottom: 24px;
+}
+
+.admin-content__bar {
+  width: 6px;
+  height: 28px;
+  background: #000;
+  margin-right: 12px;
+}
+
+.admin-content__month {
+  display: flex;
+  justify-content: space-between;
+  background: #fff;
+  padding: 6px 20px;
+  border-radius: 10px;
+  margin-bottom: 24px;
+}
+
+.month-current {
+  text-decoration: none;
+  color: #676771;
+  font-weight: bold;
+}
+
+.calendar-icon {
+  font-size: 24px;
+}
+
+.calendar-month {
+  font-size: 18px;
+  color: #000;
+}
+
+.month-current__left {
+  font-size: 18px;
+  margin-right: 6px;
+}
+
+.month-current__right {
+  font-size: 18px;
+  margin-left: 6px;
+}
+
+.admin-content__list {
+  background: #fff;
+  border-radius: 10px;
+  width: 100%;
+}
+
+.admin-content__table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.admin-content__row {
+  border-bottom: 2px solid #F1F1F1;
+}
+
+.admin-content__row:first-child {
+  border-bottom: 3px solid #F1F1F1;
+}
+
+.admin-content__row:last-child {
+  border-bottom: none;
+}
+
+.admin-content__header,
+.admin-content__data {
+  padding: 10px 10px;
+  text-align: center;
+  font-size: 14px;
+  color: #676771;
+  font-weight: bold;
+}
+
+.admin-content__link {
+  text-decoration: none;
+  color: #000;
+}

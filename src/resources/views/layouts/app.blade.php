@@ -24,7 +24,7 @@
               @else
                 <li><a href="{{ route('attendance.create') }}">勤怠</a></li>
                 <li><a href="{{  route('attendance.index') }}">勤怠一覧</a></li>
-                <li><a href="">申請</a></li>
+                <li><a href="{{ route('requests.index') }}">申請</a></li>
               @endif
             </ul>
           </nav>

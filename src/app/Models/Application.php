@@ -14,6 +14,19 @@ class Application extends Model
         return $this->belongsTo(Attendance::class);
     }
 
+    public function user()
+    {
+        return $this->belongsTo(User::class);
+    }
+
+    public function getStatusLabelAttribute()
+    {
+        return match ($this->status) {
+            'pending' => '承認待ち',
+            'approved' => '承認済み',
+        };
+    }
+
     protected $fillable = [
         'attendance_id',
         'user_id',

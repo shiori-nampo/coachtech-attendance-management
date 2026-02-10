@@ -6,6 +6,7 @@ use Illuminate\Http\Request;
 use App\Models\Attendance;
 use Carbon\Carbon;
 use App\Http\Requests\AttendanceDetailRequest;
+use App\Models\Application;
 
 class AttendanceController extends Controller
 {
@@ -141,20 +142,22 @@ class AttendanceController extends Controller
     {
         $attendance = Attendance::with('application')->findOrFail($id);
 
-        if ($attendance->application && $attendance->application->status === 'pending') {
+        if ($attendance->application) {
             return redirect()
-                ->route('attendance.show', $attendance->id);
-        }
+                ->back()
+                ->with('error', 'すでに申請済です');
+        };
 
-        $attendance->application()->create([
+        Application::create([
+            'attendance_id' => $attendance->id,
             'user_id' => auth()->id(),
             'status' => 'pending',
-            'requested_data' => json_encode([
+            'requested_data' => [
                 'clock_in' => $request->clock_in,
                 'clock_out' => $request->clock_out,
                 'breaks' => $request->breaks,
                 'remarks' => $request->remarks,
-            ]),
+            ],
         ]);
 
         return redirect()

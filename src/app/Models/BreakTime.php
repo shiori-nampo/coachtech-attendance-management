@@ -19,4 +19,9 @@ class BreakTime extends Model
         'start_time',
         'finish_time',
     ];
+
+    protected $casts = [
+        'start_time' => 'datetime',
+        'finish_time' => 'datetime',
+    ];
 }

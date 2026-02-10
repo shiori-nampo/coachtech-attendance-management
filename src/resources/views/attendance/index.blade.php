@@ -46,8 +46,8 @@
         <td class="attendance-content__data">{{ $date->format('m/d') }}({{ ['日','月','火','水','木','金','土'][$date->dayOfWeek] }})</td>
         <td class="attendance-content__data">{{ $attendance?->clock_in?->format('H:i') ?? '-' }}</td>
         <td class="attendance-content__data">{{ $attendance?->clock_out?->format('H:i') ?? '-' }}</td>
-        <td class="attendance-content__data">{{ $formatTime($breakMinutes) }}</td>
-        <td class="attendance-content__data">{{ $formatTime($workMinutes) }}</td>
+        <td class="attendance-content__data">{{ gmdate('H:i', $attendance->break_minutes * 60) }}</td>
+        <td class="attendance-content__data">{{ $attendance->working_time_formatted }}</td>
         <td class="attendance-content__data">
           @if ($attendance)
             <a class="detail-btn" href="{{ route('attendance.show', $attendance->id) }}">詳細</a>

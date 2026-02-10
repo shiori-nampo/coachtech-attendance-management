@@ -21,6 +21,15 @@ class FortifyServiceProvider extends ServiceProvider
      */
     public function register(): void
     {
+        $this->app->singleton(\Laravel\Fortify\Contracts\LoginResponse::class,function () {
+            return new class implements \Laravel\Fortify\Contracts\LoginResponse {
+                public function toResponse($request) {
+                    return  auth()->user()->is_admin ? redirect()->intended('/admin/attendance/list') : redirect()->intended('/attendance');
+                }
+            };
+        });
+
+        
     }
 
     /**
@@ -45,10 +54,6 @@ class FortifyServiceProvider extends ServiceProvider
 
     Fortify::authenticateUsing(function (Request $request) {
 
-        $request->validate(
-            app(\App\Http\Requests\LoginRequest::class)->rules(),
-            app(\App\Http\Requests\LoginRequest::class)->messages()
-        );
 
         if (Auth::attempt($request->only('email','password'))) {
             return Auth::user();

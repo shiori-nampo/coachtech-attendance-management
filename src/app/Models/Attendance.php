@@ -10,43 +10,6 @@ class Attendance extends Model
 {
     use HasFactory;
 
-    public function user()
-    {
-        return $this->belongsTo(User::class);
-    }
-
-    public function breakTimes()
-    {
-        return $this->hasMany(BreakTime::class);
-    }
-
-    public function breakMinutes()
-    {
-        return $this->breakTimes
-            ->whereNotNull('finish_time')
-            ->sum(function ($break) {
-                return Carbon::parse($break->start_time)
-                    ->diffInMinutes(Carbon::parse($break->finish_time));
-            });
-    }
-
-    public function workingMinutes()
-    {
-        if (!$this->clock_in || !$this->clock_out) {
-            return null;
-        }
-
-        $total = Carbon::parse($this->clock_in)
-            ->diffInMinutes(Carbon::parse($this->clock_out));
-
-        return $total - $this->breakMinutes();
-    }
-
-    public function application()
-    {
-        return $this->hasOne(Application::class);
-    }
-
     protected $fillable = [
         'user_id',
         'work_date',
@@ -59,4 +22,56 @@ class Attendance extends Model
         'clock_in' => 'datetime',
         'clock_out' => 'datetime',
     ];
+
+
+
+    public function user()
+    {
+        return $this->belongsTo(User::class);
+    }
+
+    public function breakTimes()
+    {
+        return $this->hasMany(BreakTime::class);
+    }
+
+    public function application()
+    {
+        return $this->hasOne(Application::class);
+    }
+
+
+
+
+    public function getBreakMinutesAttribute()
+    {
+        return $this->breakTimes
+            ->whereNotNull('finish_time')
+            ->sum(function ($break) {
+                return Carbon::parse($break->start_time)
+                    ->diffInMinutes(Carbon::parse($break->finish_time));
+            });
+    }
+
+    public function getWorkingTimeFormattedAttribute()
+    {
+        if ($this->working_minutes === null) {
+            return '';
+        }
+
+        return gmdate('H:i', $this->working_minutes * 60);
+    }
+
+    public function getWorkingMinutesAttribute()
+    {
+        if (!$this->clock_in || !$this->clock_out) {
+            return null;
+        }
+
+        $total = $this->clock_in->diffInMinutes($this->clock_out);
+
+        return $total - $this->break_minutes;
+    }
+
+
 }
