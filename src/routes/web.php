@@ -5,6 +5,8 @@ use App\Http\Controllers\AttendanceController;
 use Illuminate\Support\Facades\Auth;
 use App\Http\Controllers\RequestController;
 use App\Http\Controllers\AdminAttendanceController;
+use App\Http\Controllers\AdminStaffController;
+use App\http\Controllers\AdminRequestController;
 
 
 /*
@@ -51,5 +53,19 @@ Route::middleware('auth')->group(function () {
   Route::get('/admin/attendance/list',[AdminAttendanceController::class,'index'])->name('admin.index');
 
   Route::get('/admin/attendance/{id}',[AdminAttendanceController::class,'show'])->name('admin.show');
+
+  Route::patch('/admin/attendance/{id}',[AdminAttendanceController::class,'update'])->name('admin.update');
+
+  Route::get('/admin/staff/list',[AdminStaffController::class,'index'])->name('staff.index');
+
+  Route::get('/admin/attendance/staff/{id}',[AdminStaffController::class, 'show'])->name('staff.show');
+
+  Route::get('/admin/attendance/{user_id}/csv', [AdminStaffController::class,'exportCsv'])->name('attendance.csv');
+
+  Route::get('/stamp_correction_request/list',[AdminRequestController::class,'index'])->name('admin.requests');
+
+  Route::get('stamp_correction_request/approve/{attendance_correct_request_id}',[AdminRequestController::class,'show'])->name('requests.show');
+
+  Route::patch('/stamp_correction_request/approve/{attendance_correct_request_id}',[AdminRequestController::class,'approve'])->name('requests.approve');
 
 });

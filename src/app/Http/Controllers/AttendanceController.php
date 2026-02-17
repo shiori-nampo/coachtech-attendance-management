@@ -49,6 +49,7 @@ class AttendanceController extends Controller
             'statusLabel' => $statusLabel,
             'nowDate' => now()->format('Y年m月j日') . '(' . $dayMap[$now->format('D')] . ')',
             'nowTime' => now()->format('H:i'),
+            'afterWork' => session('afterWork'),
         ]);
     }
 
@@ -72,6 +73,10 @@ class AttendanceController extends Controller
             $attendance->update([
                 'clock_out' => now(),
             ]);
+
+            return redirect()
+                ->route('attendance.create')
+                ->with('afterWork',true);
 
         } elseif ($request->action === 'break_start' && $attendance) {
             $attendance->breakTimes()->create([

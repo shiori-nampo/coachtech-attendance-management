@@ -42,7 +42,11 @@
               </div>
             @endif
 
-            @error('clock_time')
+            @error('clock_in')
+              <p class="detail-form__error">{{ $message }}</p>
+            @enderror
+
+            @error('clock_out')
               <p class="detail-form__error">{{ $message }}</p>
             @enderror
           </td>
@@ -80,7 +84,11 @@
             <span>-</span>
             @endif
 
-            @error('break_time')
+            @error('breaks.0.start')
+            <p class="detail-form__error">{{ $message }}</p>
+            @enderror
+
+            @error('breaks.0.end')
             <p class="detail-form__error">{{ $message }}</p>
             @enderror
           </td>
@@ -104,22 +112,26 @@
             </div>
             @elseif ($attendance->application && $requestedSecondBreak)
               <div class="input-group">
-                <span class="detail-form__text">{{ $requestedSecondBreak['start'] }}</span>
+                <span class="detail-form__text">{{ $requestedSecondBreak['start'] ?? '' }}</span>
                 <span class="time-bar">~</span>
-                <span class="detail-form__text">{{ optional($secondBreak?->finish_time)->format('H:i') }}</span>
+                <span class="detail-form__text">{{ $requestedSecondBreak['end'] ?? '' }}</span>
               </div>
-            @elseif ($firstBreak)
+            @elseif ($secondBreak)
               <div class="input-group">
-                <span class="detail-form__text">{{ $firstBreak->start_time->format('H:i') }}</span>
+                <span class="detail-form__text">{{ $secondBreak->start_time->format('H:i') }}</span>
                 <span class="time-bar">~</span>
-                <span class="detail-form__text">{{ $firstBreak->finish_time->format('H:i') }}</span>
+                <span class="detail-form__text">{{ $secondBreak->finish_time->format('H:i') }}</span>
               </div>
             @else
               <span>-</span>
             @endif
 
-            @error('break_time')
+            @error('breaks.1.start')
               <p class="detail-form__error">{{ $message }}</p>
+            @enderror
+
+            @error('breaks.1.end')
+            <p class="detail-form__error">{{ $message }}</p>
             @enderror
           </td>
         </tr>
@@ -128,7 +140,7 @@
           <th class="detail-form__header">備考</th>
           <td class="detail-form__data">
             @if ($isEditable)
-              <textarea class="detail-form__remarks" type="text" name="remarks">{{ old('remarks')}}</textarea>
+              <textarea class="detail-form__remarks" name="remarks">{{ old('remarks')}}</textarea>
             @else
               <p class="detail-form__remarks-text">
                 {{ $attendance->application->requested_data['remarks'] ?? '' }}</p>

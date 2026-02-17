@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use Illuminate\Http\Request;
 use App\Models\Application;
+use Illuminate\Support\Facades\Auth;
 
 class RequestController extends Controller
 {
@@ -11,7 +12,8 @@ class RequestController extends Controller
     {
         $status = $request->query('status','pending');
 
-        $applications = Application::with(['user', 'attendance'])
+        $applications = Application::with(['attendance'])
+            ->where('user_id', Auth::id())
             ->where('status', $status)
             ->get();
 

@@ -3,6 +3,7 @@
 namespace App\Http\Requests;
 
 use Illuminate\Foundation\Http\FormRequest;
+use Carbon\Carbon;
 
 class AttendanceDetailRequest extends FormRequest
 {
@@ -36,24 +37,39 @@ class AttendanceDetailRequest extends FormRequest
     public function withValidator($validator)
     {
         $validator->after(function ($validator) {
-            $clockIn = $this->clock_in;
-            $clockOut = $this->clock_out;
 
-            if ($clockIn && $clockOut && $clockIn >= $clockOut) {
+            if ($this->clock_in && $this->clock_out) {
+
+            $clockIn = Carbon::createFromFormat('H:i', $this->clock_in);
+            $clockOut = Carbon::createFromFormat('H:i', $this->clock_out);
+
+            if ($clockIn >= $clockOut) {
                 $validator->errors()->add(
-                    'clock_time',
+                    'clock_in',
                     '出勤時間もしくは退勤時間が不適切な値です'
                 );
             }
+        }
 
-            if (!empty($this->breaks)) {
-                foreach ($this->breaks as $break) {
-                    $start = $break['start'] ?? null;
-                    $end = $break['end'] ?? null;
+        if (!$this->clock_in || !$this->clock_out) {
+            return;
+        }
+
+        $clockIn = Carbon::createFromFormat('H:i', $this->clock_in);
+        $clockOut = Carbon::createFromFormat('H:i', $this->clock_out);
+
+            foreach ($this->breaks ?? []  as $break) {
+
+                $start = !empty($break['start'])
+                        ? Carbon::createFromFormat('H:i', $break['start']) : null;
+
+                $end = !empty($break['end'])
+                        ? Carbon::createFromFormat('H:i', $break['end']) : null;
+
 
                 if ($start && ($start < $clockIn || $start > $clockOut)) {
                     $validator->errors()->add(
-                        'break_time',
+                        'breaks.$index.start',
                         '休憩時間が不適切な値です'
                     );
                     break;
@@ -61,19 +77,32 @@ class AttendanceDetailRequest extends FormRequest
 
                 if ($end && $end > $clockOut) {
                     $validator->errors()->add(
-                        'break_time',
+                        'breaks.$index.end',
+                        '休憩時間もしくは退勤時間が不適切な値です'
+                    );
+                    break;
+                }
+
+                if ($start && $end && $start >= $end) {
+                        $validator->errors()->add(
+                        'breaks.$index.end',
                         '休憩時間もしくは退勤時間が不適切な値です'
                     );
                     break;
                 }
             }
-        }
         });
+
     }
 
     public function messages()
     {
         return [
+            'clock_in.before' => '出勤時間もしくは退勤時間が不適切な値です',
+            'clock_out.after' => '出勤時間もしくは退勤時間が不適切な値です',
+            'breaks.*.start.before' => '休憩時間が不適切な値です',
+            'breaks.*.end.after_or_equal' => '休憩時間が不適切な値です',
+            'breaks.*.end.before_or_equal' => '休憩時間もしくは退勤時間が不適切な値です',
             'remarks.required' => '備考を記入してください',
         ];
     }

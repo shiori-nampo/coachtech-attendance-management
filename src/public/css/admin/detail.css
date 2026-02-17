@@ -1,0 +1,152 @@
+.detail-form {
+  max-width: 1540px;
+  background: #F1F1F1;
+  display: flex;
+  flex-direction: column;
+  min-height: calc(100vh - 70px);
+}
+
+.detail-form__inner {
+  width: 63%;
+  margin: 80px auto;
+}
+
+.detail-form__heading {
+  display: flex;
+  align-items: center;
+  font-size: 24px;
+  margin-bottom: 38px;
+}
+
+.detail-form__bar {
+  width: 6px;
+  height: 28px;
+  background: #000;
+  margin-right: 12px;
+}
+
+.detail-form__table {
+  width: 100%;
+  border-collapse: collapse;
+  background: #fff;
+  border-radius: 6px;
+  table-layout: fixed;
+}
+
+.detail-form__row {
+  border-bottom: 2px solid #F1F1F1;
+}
+
+.detail-form__header {
+  color: #676771;
+  font-size: 12px;
+  padding-left: 80px;
+  text-align: left;
+  width: 40%;
+}
+
+.detail-form__data {
+  padding: 20px 0;
+  text-align: left;
+}
+
+.input-group {
+  display: flex;
+  align-items: center;
+  width: 100%;
+}
+
+.detail-form__name {
+  margin-left: 14%;
+}
+
+
+.detail-form__month {
+  margin-left: 37%;
+}
+
+
+.detail-form__input,
+.detail-form__remarks {
+  border: 1px solid #ddd;
+  border-radius: 4px;
+  padding: 2px 10px;
+  font-weight: bold;
+}
+
+.detail-form__remarks {
+  width: 60%;
+  font-size: 14px;
+  padding: 12px 12px;
+}
+
+.time-bar {
+  margin-left: 18%;
+  margin-right: 14%;
+  font-size: 18px;
+  font-weight: lighter;
+  text-align: center;
+  display: inline-block;
+}
+
+
+@media(max-width:850px) {
+  .detail-form__month {
+  margin-left: 34%;
+}
+
+  .detail-form__remarks {
+    padding:20px;
+    width: 75%;
+  }
+
+  .detail-form__error {
+    font-size: 6px;
+  }
+
+
+  .time-bar {
+  margin-left: 18%;
+  margin-right: 12%;
+  font-size: 12px;
+  font-weight: lighter;
+}
+.right-text {
+  margin-left: 0px;
+}
+
+.input-group {
+  width: 70%;
+}
+
+.input-right {
+  margin-left: 6%;
+}
+
+}
+
+.detail-form__input::-webkit-calendar-picker-indicator{
+  display: none;
+}
+
+.detail-form__button {
+  display: flex;
+  justify-content: flex-end;
+}
+
+.detail-form__btn {
+  background: #000;
+  color: #fff;
+  font-size: 20px;
+  border: none;
+  border-radius: 4px;
+  padding: 4px 34px;
+  font-weight: bold;
+  display: flex;
+  margin-top: 30px;
+}
+
+.detail-form__error {
+  color: red;
+  font-size: 10px;
+}
