@@ -7,6 +7,7 @@ use App\Http\Controllers\RequestController;
 use App\Http\Controllers\AdminAttendanceController;
 use App\Http\Controllers\AdminStaffController;
 use App\http\Controllers\AdminRequestController;
+use Illuminate\Foundation\Auth\EmailVerificationRequest;
 
 
 /*
@@ -25,8 +26,12 @@ Route::get('/admin/login',function() {
     return view('admin.login');
   })->name('admin.login');
 
+Route::middleware('auth')->get('/verify', function () {
+  return view('auth.verify');
+})->name('verify');
 
-Route::middleware('auth')->group(function () {
+
+Route::middleware('auth','verified')->group(function () {
 
   Route::post('/logout',function () {
     Auth::logout();
@@ -64,7 +69,7 @@ Route::middleware('auth')->group(function () {
 
   Route::get('/stamp_correction_request/list',[AdminRequestController::class,'index'])->name('admin.requests');
 
-  Route::get('stamp_correction_request/approve/{attendance_correct_request_id}',[AdminRequestController::class,'show'])->name('requests.show');
+  Route::get('/stamp_correction_request/approve/{attendance_correct_request_id}',[AdminRequestController::class,'show'])->name('requests.show');
 
   Route::patch('/stamp_correction_request/approve/{attendance_correct_request_id}',[AdminRequestController::class,'approve'])->name('requests.approve');
 

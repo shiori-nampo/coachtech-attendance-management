@@ -11,7 +11,6 @@
     <h1 class="approval-content__heading"><span class="approval-content__bar"></span>勤怠詳細</h1>
 
     @php
-      $requested = $application->requested_data ?? [];
       $breaks = $requested['breaks'] ?? [];
     @endphp
 
@@ -30,6 +29,11 @@
           <tr class="approval-content__row">
           <th class="approval-content__header">出勤・退勤</th>
           <td class="approval-content__data">
+
+          @php
+                use Carbon\Carbon;
+          @endphp
+
             <div class="approval-content__time">
               <span class="approval-content__input input-left">{{ $requested['clock_in'] ?? '' }}</span>
               <span class="time-bar">~</span>

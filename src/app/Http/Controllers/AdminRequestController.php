@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use Illuminate\Http\Request;
 use App\Models\Application;
+use Carbon\Carbon;
 
 class AdminRequestController extends Controller
 {
@@ -20,9 +21,21 @@ class AdminRequestController extends Controller
 
     public function show($attendance_correct_request_id)
     {
-        $application = Application::with(['user', 'attendance'])->findOrFail($attendance_correct_request_id);
+        $application = Application::with(['user','attendance'])
+            ->findOrFail($attendance_correct_request_id);
 
-        return view('admin.requests.approval', compact('application'));
+        $requested = $application->requested_data;
+
+        if (!empty($requested['clock_in'])) {
+            $requested['clock_in'] = Carbon::parse($requested['clock_in'])->format('H:i');
+        }
+
+        if (!empty($requested['clock_out'])) {
+            $requested['clock_out'] = Carbon::parse($requested['clock_out'])->format('H:i');
+        }
+
+
+        return view('admin.requests.approval', compact('application', 'requested'));
     }
 
     public function approve($id)

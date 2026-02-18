@@ -19,6 +19,7 @@ class CreateAttendancesTable extends Migration
             $table->date('work_date');
             $table->datetime('clock_in');
             $table->datetime('clock_out')->nullable();
+            $table->text('remarks')->nullable();
             $table->timestamps();
         });
     }

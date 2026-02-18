@@ -74,9 +74,18 @@ MAIL_FROM_NAME="coachtech-attendance-management"
 
 
 ## 管理者ユーザー
+email: admin@test.com
+password: password
 
+## 一般ユーザー
+email: user1@test.com
+password: password
 
+email: user2@test.com
+password: password
 
+email: user3@test.com
+password: password
 
 
 ## 実装機能一覧
