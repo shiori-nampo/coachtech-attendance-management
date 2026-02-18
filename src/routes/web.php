@@ -26,9 +26,9 @@ Route::get('/admin/login',function() {
     return view('admin.login');
   })->name('admin.login');
 
-Route::middleware('auth')->get('/verify', function () {
+Route::get('/email/verify', function () {
   return view('auth.verify');
-})->name('verify');
+})->middleware('auth')->name('verification.notice');
 
 
 Route::middleware('auth','verified')->group(function () {
@@ -50,10 +50,12 @@ Route::middleware('auth','verified')->group(function () {
   Route::patch('/attendance/detail/{id}',[AttendanceController::class,'update'])->name('attendance.update');
 
   Route::post('/attendance/detail/{id}',[AttendanceController::class,'update']);
+});
 
-  Route::get('/stamp_correction_request/list',[RequestController::class,'index'])->name('requests.index');
+Route::middleware('auth')->get('stamp_correction_request/list',[RequestController::class, 'index'])->name('requests.index');
 
 
+Route::middleware('auth','admin')->group(function () {
 
   Route::get('/admin/attendance/list',[AdminAttendanceController::class,'index'])->name('admin.index');
 
@@ -66,8 +68,6 @@ Route::middleware('auth','verified')->group(function () {
   Route::get('/admin/attendance/staff/{id}',[AdminStaffController::class, 'show'])->name('staff.show');
 
   Route::get('/admin/attendance/{user_id}/csv', [AdminStaffController::class,'exportCsv'])->name('attendance.csv');
-
-  Route::get('/stamp_correction_request/list',[AdminRequestController::class,'index'])->name('admin.requests');
 
   Route::get('/stamp_correction_request/approve/{attendance_correct_request_id}',[AdminRequestController::class,'show'])->name('requests.show');
 

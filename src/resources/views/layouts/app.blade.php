@@ -20,7 +20,7 @@
               @if (Auth::user()->is_admin)
                 <li><a href="{{ route('admin.index') }}">勤怠一覧</a></li>
                 <li><a href="{{ route('staff.index') }}">スタッフ一覧</a></li>
-                <li><a href="{{ route('admin.requests') }}">申請一覧</a></li>
+                <li><a href="{{ route('requests.index') }}">申請一覧</a></li>
               @else
                   @if (!empty($afterWork))
                     <li><a href="{{  route('attendance.index') }}">今月の出勤一覧</a></li>

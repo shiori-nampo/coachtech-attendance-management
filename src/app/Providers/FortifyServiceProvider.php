@@ -13,6 +13,8 @@ use Illuminate\Support\Facades\Auth;
 use Illuminate\Validation\ValidationException;
 use Laravel\Fortify\Http\Requests\LoginRequest as FortifyLoginRequest;
 use App\Http\Requests\LoginRequest as MyCustomLoginRequest;
+use App\Http\Responses\LoginResponse;
+use Laravel\Fortify\Contracts\LoginResponse as LoginResponseContract;
 
 class FortifyServiceProvider extends ServiceProvider
 {
@@ -63,5 +65,7 @@ class FortifyServiceProvider extends ServiceProvider
             'email' => 'ログイン情報が登録されていません',
         ]);
     });
+
+    $this->app->singleton(LoginResponseContract::class, LoginResponse::class);
     }
 }

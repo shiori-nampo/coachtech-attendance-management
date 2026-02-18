@@ -37,3 +37,10 @@ services:
             - mysql
         ports:
             - 8081:80
+
+
+    mailhog:  
+        image: mailhog/mailhog
+        ports:
+        - "1025:1025"
+        - "8026:8025"

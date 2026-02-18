@@ -72,7 +72,7 @@ MAIL_FROM_NAME="coachtech-attendance-management"
 ※ 認証メールは MailHog(http://localhost:8026)で確認できます。
 
 
-
+## テストアカウント
 ## 管理者ユーザー
 email: admin@test.com
 password: password
@@ -97,8 +97,6 @@ password: password
 
 
 
-
-## テストアカウント
 
 
 

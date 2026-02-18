@@ -10,8 +10,8 @@
   <div class="request-content__inner">
     <h1 class="request-content__heading"><span class="request-content__bar"></span>申請一覧</h1>
     <div class="request-content__tabs">
-      <a class="request-content__before {{ $status === 'pending' ? 'active' : '' }}" href="{{ route('admin.requests',['status' => 'pending']) }}">承認待ち</a>
-      <a class="request-content__after {{ $status === 'approved' ? 'active' : '' }}" href="{{ route('admin.requests',['status' => 'approved']) }}">承認済み</a>
+      <a class="request-content__before {{ $status === 'pending' ? 'active' : '' }}" href="{{ route('requests.index',['status' => 'pending']) }}">承認待ち</a>
+      <a class="request-content__after {{ $status === 'approved' ? 'active' : '' }}" href="{{ route('requests.index',['status' => 'approved']) }}">承認済み</a>
     </div>
     <div class="request-content__list">
       <table class="request-content__table">
