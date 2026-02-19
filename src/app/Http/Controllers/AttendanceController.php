@@ -15,7 +15,7 @@ class AttendanceController extends Controller
         $user = auth()->user();
 
         $attendance = Attendance::where('user_id', $user->id)
-            ->where('work_date', now()->toDateString())
+            ->where('work_date', Carbon::today()->toDateString())
             ->first();
 
         if (!$attendance) {

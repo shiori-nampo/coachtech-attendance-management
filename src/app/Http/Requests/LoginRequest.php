@@ -4,6 +4,9 @@ namespace App\Http\Requests;
 
 use Illuminate\Foundation\Http\FormRequest;
 use Laravel\Fortify\Http\Requests\LoginRequest as FortifyLoginRequest;
+use Illuminate\Validation\Validation;
+use App\Models\User;
+use Illuminate\Support\facades\Hash;
 
 
 class LoginRequest extends FortifyLoginRequest
@@ -37,5 +40,21 @@ class LoginRequest extends FortifyLoginRequest
             'email.required' => 'メールアドレスを入力してください',
             'password.required' => 'パスワードを入力してください',
         ];
+    }
+
+    protected function withValidator($validator)
+    {
+        $validator->after(function ($validator) {
+            $user = User::where('email', $this->email)->first();
+
+            if (!$user || !Hash::check($this->password, $user->password)) {
+                $validator->errors()->add('email', 'ログイン情報が登録されていません');
+                return;
+            }
+
+            if (!$this->is('admin/*') && $user->is_admin) {
+                $validator->errors()->add('email', 'ログイン情報が登録されていません');
+            }
+        });
     }
 }

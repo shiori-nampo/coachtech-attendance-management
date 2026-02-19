@@ -1,0 +1,84 @@
+<?php
+
+namespace Tests\Feature;
+
+use Illuminate\Foundation\Testing\RefreshDatabase;
+use Illuminate\Foundation\Testing\WithFaker;
+use Tests\TestCase;
+use App\Models\User;
+use App\Models\Attendance;
+
+class AttendanceStatusTest extends TestCase
+{
+    use RefreshDatabase;
+    /**
+     * A basic feature test example.
+     *
+     * @return void
+     */
+    public function test_status_is_before_work()
+    {
+        $user = User::factory()->create();
+        $this->actingAs($user);
+
+        $response = $this->get('/attendance');
+
+        $response->assertSee('勤務外');
+    }
+
+    public function test_status_is_working()
+    {
+        $user = User::factory()->create();
+
+        Attendance::create([
+            'user_id' => $user->id,
+            'work_date' => now()->toDateString(),
+            'clock_in' => now(),
+        ]);
+
+        $this->actingAs($user);
+
+        $response = $this->get('/attendance');
+
+        $response->assertSee('出勤中');
+    }
+
+    public function test_status_is_breaking()
+    {
+        $user = User::factory()->create();
+
+        $attendance = Attendance::create([
+            'user_id' => $user->id,
+            'work_date' => now()->toDateString(),
+            'clock_in' => now(),
+        ]);
+
+        $attendance->breakTimes()->create([
+            'start_time' => now(),
+        ]);
+
+        $this->actingAs($user);
+
+        $response = $this->get('/attendance');
+
+        $response->assertSee('休憩中');
+    }
+
+    public function test_status_is_finished()
+    {
+        $user = User::factory()->create();
+
+        Attendance::create([
+            'user_id' => $user->id,
+            'work_date' => now()->toDateString(),
+            'clock_in' => now(),
+            'clock_out' => now(),
+        ]);
+
+        $this->actingAs($user);
+
+        $response = $this->get('/attendance');
+
+        $response->assertSee('退勤済');
+    }
+}

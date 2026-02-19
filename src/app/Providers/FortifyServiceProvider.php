@@ -12,9 +12,10 @@ use Laravel\Fortify\Fortify;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Validation\ValidationException;
 use Laravel\Fortify\Http\Requests\LoginRequest as FortifyLoginRequest;
-use App\Http\Requests\LoginRequest as MyCustomLoginRequest;
+use App\Http\Requests\LoginRequest as CustomLoginRequest;
 use App\Http\Responses\LoginResponse;
 use Laravel\Fortify\Contracts\LoginResponse as LoginResponseContract;
+use Illuminate\Foundation\Http\FormRequest;
 
 class FortifyServiceProvider extends ServiceProvider
 {
@@ -23,15 +24,10 @@ class FortifyServiceProvider extends ServiceProvider
      */
     public function register(): void
     {
-        $this->app->singleton(\Laravel\Fortify\Contracts\LoginResponse::class,function () {
-            return new class implements \Laravel\Fortify\Contracts\LoginResponse {
-                public function toResponse($request) {
-                    return  auth()->user()->is_admin ? redirect()->intended('/admin/attendance/list') : redirect()->intended('/attendance');
-                }
-            };
-        });
+        $this->app->bind(FortifyLoginRequest::class, CustomLoginRequest::class);
 
-        
+        $this->app->singleton(LoginResponseContract::class, LoginResponse::class);
+
     }
 
     /**
@@ -40,7 +36,8 @@ class FortifyServiceProvider extends ServiceProvider
     public function boot(): void
     {
         Fortify::createUsersUsing(CreateNewUser::class);
-                Fortify::registerView(function() {
+
+        Fortify::registerView(function() {
             return view('auth.register');
         });
 
@@ -49,13 +46,10 @@ class FortifyServiceProvider extends ServiceProvider
     });
 
     RateLimiter::for('login', function (Request $request) {
-        $email = (string) $request->email;
-
-        return Limit::perMinute(10)->by($email . $request->ip());
+        return Limit::perMinute(10)->by($request->email . $request->ip());
     });
 
-    Fortify::authenticateUsing(function (Request $request) {
-
+    Fortify::authenticateUsing(function (CustomLoginRequest $request) {
 
         if (Auth::attempt($request->only('email','password'))) {
             return Auth::user();
@@ -66,6 +60,5 @@ class FortifyServiceProvider extends ServiceProvider
         ]);
     });
 
-    $this->app->singleton(LoginResponseContract::class, LoginResponse::class);
     }
 }

@@ -130,6 +130,12 @@ return [
     */
 
     'custom' => [
+        'email' => [
+            'required' => 'メールアドレスを入力してください',
+        ],
+        'password' => [
+            'required' => 'パスワードを入力してください',
+        ],
     'attribute-name' => [
         'rule-name' => 'custom-message',
     ],
@@ -146,5 +152,8 @@ return [
     |
     */
 
-    'attributes' => [],
+    'attributes' => [
+        'email' => 'メールアドレス',
+        'password' => 'パスワード',
+    ],
 ];

@@ -15,7 +15,9 @@ class LoginResponse implements LoginResponseContract
       return redirect('/admin/attendance/list');
     }
 
-    return redirect('/attendance');
+    return auth()->user()->is_admin
+    ? redirect()->intended('/admin/attendance/list')
+    : redirect()->intended('/attendance');
   }
 
 }

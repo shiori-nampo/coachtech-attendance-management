@@ -8,6 +8,7 @@ use App\Http\Controllers\AdminAttendanceController;
 use App\Http\Controllers\AdminStaffController;
 use App\http\Controllers\AdminRequestController;
 use Illuminate\Foundation\Auth\EmailVerificationRequest;
+use Laravel\Fortify\Http\Controllers\AuthenticatedSessionController;
 
 
 /*
@@ -25,6 +26,8 @@ use Illuminate\Foundation\Auth\EmailVerificationRequest;
 Route::get('/admin/login',function() {
     return view('admin.login');
   })->name('admin.login');
+
+Route::post('/admin/login', [AuthenticatedSessionController::class, 'store']);
 
 Route::get('/email/verify', function () {
   return view('auth.verify');

@@ -157,4 +157,6 @@ return [
         ]),
     ],
 
+    'request' => App\Http\Requests\LoginRequest::class,
+
 ];
