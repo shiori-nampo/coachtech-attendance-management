@@ -31,5 +31,29 @@ class UserSeeder extends Seeder
             'email' => 'user3@test.com',
             'is_admin' => false,
         ]);
+
+        User::factory()->create([
+            'name' => '斎藤三郎',
+            'email' => 'user4@test.com',
+            'is_admin' => false,
+        ]);
+
+        User::factory()->create([
+            'name' => '山田雄介',
+            'email' => 'user5@test.com',
+            'is_admin' => false,
+        ]);
+
+        User::factory()->create([
+            'name' => '田中華子',
+            'email' => 'user6@test.com',
+            'is_admin' => false,
+        ]);
+
+        User::factory()->create([
+            'name' => '高橋悠一',
+            'email' => 'user7@test.com',
+            'is_admin' => false,
+        ]);
     }
 }

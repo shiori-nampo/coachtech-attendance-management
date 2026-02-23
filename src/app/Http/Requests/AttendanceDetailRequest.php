@@ -38,6 +38,10 @@ class AttendanceDetailRequest extends FormRequest
     {
         $validator->after(function ($validator) {
 
+            if ($validator->fails()) {
+                return;
+            }
+
             if ($this->clock_in && $this->clock_out) {
 
             $clockIn = Carbon::createFromFormat('H:i', $this->clock_in);
@@ -51,14 +55,10 @@ class AttendanceDetailRequest extends FormRequest
             }
         }
 
-        if (!$this->clock_in || !$this->clock_out) {
-            return;
-        }
-
         $clockIn = Carbon::createFromFormat('H:i', $this->clock_in);
         $clockOut = Carbon::createFromFormat('H:i', $this->clock_out);
 
-            foreach ($this->breaks ?? []  as $break) {
+            foreach ($this->breaks ?? []  as $index => $break) {
 
                 $start = !empty($break['start'])
                         ? Carbon::createFromFormat('H:i', $break['start']) : null;
@@ -69,7 +69,7 @@ class AttendanceDetailRequest extends FormRequest
 
                 if ($start && ($start < $clockIn || $start > $clockOut)) {
                     $validator->errors()->add(
-                        'breaks.$index.start',
+                        "breaks.{$index}.start",
                         '休憩時間が不適切な値です'
                     );
                     break;
@@ -77,7 +77,7 @@ class AttendanceDetailRequest extends FormRequest
 
                 if ($end && $end > $clockOut) {
                     $validator->errors()->add(
-                        'breaks.$index.end',
+                        "breaks.{$index}.end",
                         '休憩時間もしくは退勤時間が不適切な値です'
                     );
                     break;
@@ -85,7 +85,7 @@ class AttendanceDetailRequest extends FormRequest
 
                 if ($start && $end && $start >= $end) {
                         $validator->errors()->add(
-                        'breaks.$index.end',
+                        "breaks.{$index}.end",
                         '休憩時間もしくは退勤時間が不適切な値です'
                     );
                     break;

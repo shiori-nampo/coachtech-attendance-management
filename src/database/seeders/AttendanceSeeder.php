@@ -19,14 +19,28 @@ class AttendanceSeeder extends Seeder
 
         foreach ($users as $user) {
 
-            $start = now()->startOfMonth();
+            $baseMonth = now()->subMonth()->startOfMonth();
 
-            for ($i = 0; $i < now()->daysInMonth; $i++) {
+            for ($m = 0; $m < 3; $m++) {
+
+                $currentMonth = $baseMonth->copy()->addMonths($m);
+
+            for ($d = 0; $d < $currentMonth->daysInMonth; $d++) {
+
+                $workDate = $currentMonth->copy()->addDays($d);
+
+                if ($workDate->isWeekend()) {
+                    continue;
+                }
 
                 Attendance::factory()->create([
                     'user_id' => $user->id,
-                    'work_date' => $start->copy()->addDays($i)->toDateString(),
+                    'work_date' => $workDate->toDateString(),
+                    'clock_in' => $workDate->copy()->setTime(9,0),
+                    'clock_out' => $workDate->copy()->setTime(18,0),
                 ]);
+            }
+
             }
         }
     }

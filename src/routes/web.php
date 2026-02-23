@@ -52,7 +52,6 @@ Route::middleware('auth','verified')->group(function () {
 
   Route::patch('/attendance/detail/{id}',[AttendanceController::class,'update'])->name('attendance.update');
 
-  Route::post('/attendance/detail/{id}',[AttendanceController::class,'update']);
 });
 
 Route::middleware('auth')->get('stamp_correction_request/list',[RequestController::class, 'index'])->name('requests.index');
