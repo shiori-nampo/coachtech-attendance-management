@@ -8,6 +8,7 @@ use Illuminate\Support\Facades\Validator;
 use Illuminate\Validation\Rule;
 use Laravel\Fortify\Contracts\CreatesNewUsers;
 use App\Http\Requests\RegisterRequest;
+use Illuminate\Auth\Events\Registered;
 
 
 class CreateNewUser implements CreatesNewUsers
@@ -31,10 +32,14 @@ class CreateNewUser implements CreatesNewUsers
 
         $registerRequest->validateResolved();
 
-        return User::create([
+        $user = User::create([
             'name' => $input['name'],
             'email' => $input['email'],
             'password' => Hash::make($input['password']),
         ]);
+
+        event(new Registered($user));
+
+        return $user;
     }
 }

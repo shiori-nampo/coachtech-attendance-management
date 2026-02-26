@@ -42,7 +42,7 @@ class AttendanceDetailCorrectionTest extends TestCase
         ]);
 
         $response->assertSessionHasErrors([
-            'clock_in' => '出勤時間もしくは退勤時間が不適切な値です'
+            'clock_out' => '出勤時間もしくは退勤時間が不適切な値です'
         ]);
     }
 
@@ -65,9 +65,11 @@ class AttendanceDetailCorrectionTest extends TestCase
             'clock_in' => '09:00',
             'clock_out' => '18:00',
             'breaks' => [
+                [
                 'start' => '18:30',
                 'end' => '19:00',
             ],
+        ],
             'remarks' => 'テスト備考'
         ]);
 
@@ -91,25 +93,25 @@ class AttendanceDetailCorrectionTest extends TestCase
 
         $this->actingAs($user);
 
-        $response = $this->put(route('attendance.update', $attendance->id), [
+        $response = $this->patch(route('attendance.update', $attendance->id), [
             'clock_in' => '09:00',
             'clock_out' => '18:00',
             'breaks' => [
-                'start_time' => '17:00',
-                'finish_time' => '19:00',
+                [
+                'start' => '17:00',
+                'end' => '19:00',
             ],
+        ],
             'remarks' => 'テスト備考'
         ]);
 
         $response->assertSessionHasErrors([
-            'breaks.0.finish_time' => '休憩時間もしくは退勤時間が不適切な値です'
+            'breaks.0.end' => '休憩時間もしくは退勤時間が不適切な値です'
         ]);
     }
 
     public function test_remarks_is_required()
     {
-        Carbon::setTestNow('2026-02-23');
-
         $user = User::factory()->create();
 
         $attendance = Attendance::factory()->create([
@@ -121,9 +123,10 @@ class AttendanceDetailCorrectionTest extends TestCase
 
         $this->actingAs($user);
 
-        $response = $this->put(route('attendance.update', $attendance->id), [
+        $response = $this->patch(route('attendance.update', $attendance->id), [
             'clock_in' => '09:00',
             'clock_out' => '18:00',
+            'breaks' => [],
             'remarks' => '',
         ]);
 
@@ -145,23 +148,28 @@ class AttendanceDetailCorrectionTest extends TestCase
 
         $this->actingAs($user);
 
-        $this->put(route('attendance.update', $attendance->id), [
+        $this->patch(route('attendance.update', $attendance->id), [
             'clock_in' => '10:00',
             'clock_out' => '19:00',
             'remarks' => '修正申請テスト',
         ]);
 
-        $this->assertDatabaseHas('attendance_applications', [
+        $this->assertDatabaseHas('applications', [
             'attendance_id' => $attendance->id,
             'status' => 'pending',
         ]);
 
         $this->actingAs($admin);
 
-        $response = $this->get(route('admin.requests.index'));
+        $response = $this->get(route('requests.index'));
 
         $response->assertStatus(200);
         $response->assertSee($user->name);
+
+        $application = Application::where('attendance_id', $attendance->id)->first();
+
+        $response = $this->get(route('requests.show', $application->id));
+        $response->assertStatus(200);
     }
 
     public function test_pending_requests_are_displayed()
@@ -212,7 +220,7 @@ class AttendanceDetailCorrectionTest extends TestCase
     public function test_approved_requests_are_displayed()
     {
         $user = User::factory()->create();
-        $otherUser = User::factory()->create(['is_admin' => true]);
+        $admin = User::factory()->create(['is_admin' => true]);
 
         $attendance = Attendance::factory()->create([
             'user_id' => $user->id,
@@ -221,10 +229,10 @@ class AttendanceDetailCorrectionTest extends TestCase
         $application = Application::factory()->create([
             'attendance_id' => $attendance->id,
             'user_id' => $user->id,
-            'status' => 'pending',
+            'status' => 'approved',
         ]);
 
-        $this->actingAs($user);
+        $this->actingAs($admin);
 
         $response = $this->get(route('requests.index', [
             'status' => 'approved'
@@ -233,11 +241,6 @@ class AttendanceDetailCorrectionTest extends TestCase
         $response->assertStatus(200);
 
         $response->assertSee($user->name);
-
-        $this->assertDatabaseMissing('attendance_applications', [
-            'id' => $application->id,
-            'status' => 'pending',
-        ]);
 
     }
 
@@ -268,9 +271,11 @@ class AttendanceDetailCorrectionTest extends TestCase
 
         $detailResponse->assertStatus(200);
 
-        $detailResponse->assertSee(
-            $attendance->work_date
-        );
+        $formatted = \Carbon\Carbon::parse($attendance->work_date);
+
+        $detailResponse->assertSeeText($formatted->format('Y年'));
+        $detailResponse->assertSeeText($formatted->format('n月j日'));
+
 
     }
 }

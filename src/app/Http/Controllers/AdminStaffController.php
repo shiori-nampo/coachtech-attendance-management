@@ -20,7 +20,7 @@ class AdminStaffController extends Controller
         $user = User::findOrFail($user_id);
 
         $month = $request->get('month', now()->format('Y-m'));
-        $current = \Carbon\Carbon::createFromFormat('Y-m', $month);
+        $current = \Carbon\Carbon::createFromFormat('Y-m', $month)->startOfMonth();
 
         $dates = [];
         $start = $current->copy()->startOfMonth();
@@ -46,13 +46,14 @@ class AdminStaffController extends Controller
             'dates',
             'attendances',
         ))->with('currentMonth', $current->format('Y/m'))
-          ->with('currentDate', $current);
+          ->with('currentDate', $current)
+          ->with('detailRoute', 'admin.show');
     }
 
     public function exportCsv(Request $request, $user_id)
     {
         $user = User::findOrFail($user_id);
-        $month = $request->query('month', now()->format('Y-m'));
+        $month = $request->query('month', now()->format('Y/m'));
         $date = \Carbon\Carbon::parse($month);
 
         $attendances = Attendance::where('user_id', $user_id)

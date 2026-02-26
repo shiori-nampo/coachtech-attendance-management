@@ -31,9 +31,9 @@
           <th class="detail-form__header">出勤・退勤</th>
           <td class="detail-form__data">
             <div class="input-group">
-              <input class="detail-form__input input-left" type="time" name="clock_in" value="{{ optional($attendance->clock_in)->format('H:i') }}"@disabled($isLocked)>
+              <input class="detail-form__input input-left" type="time" name="clock_in" value="{{ $attendance->clock_in ? \Carbon\Carbon::parse($attendance->clock_in)->format('H:i') : '' }}"@disabled($isLocked)>
               <span class="time-bar">~</span>
-              <input class="detail-form__input input-right" type="time" name="clock_out" value="{{ optional($attendance->clock_out)->format('H:i') }}"{{ $isLocked ? 'disabled' : '' }}>
+              <input class="detail-form__input input-right" type="time" name="clock_out" value="{{ $attendance->clock_out ? \Carbon\Carbon::parse($attendance->clock_out)->format('H:i') : '' }}"{{ $isLocked ? 'disabled' : '' }}>
             </div>
 
             @error('clock_in')

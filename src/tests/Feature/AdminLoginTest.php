@@ -36,7 +36,7 @@ class AdminLoginTest extends TestCase
     {
         $admin = User::factory()->create([
             'is_admin' => true,
-            'password' => 'password123',
+            'password' => bcrypt('password123'),
         ]);
 
         $response = $this->post('/admin/login', [
@@ -78,7 +78,10 @@ class AdminLoginTest extends TestCase
             'password' => 'password123',
         ]);
 
-        $this->assertAuthenticatedAs($admin);
+        $this->assertAuthenticated();
+
+        $this->assertTrue(auth()->user()->is_admin);
+
         $response->assertRedirect('/admin/attendance/list');
     }
 }

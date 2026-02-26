@@ -23,10 +23,20 @@ class AttendanceListTest extends TestCase
 
         $user = User::factory()->create();
 
-        $attendances = Attendance::factory()->count(3)->create([
+        $attendances = [
+            Attendance::factory()->create([
             'user_id' => $user->id,
-            'work_date' => now()->toDateString(),
-        ]);
+            'work_date' => now()->subDays(2),
+        ]),
+            Attendance::factory()->create([
+            'user_id' => $user->id,
+            'work_date' => now()->subDays(1),
+        ]),
+            Attendance::factory()->create([
+            'user_id' => $user->id,
+            'work_date' => now(),
+            ]),
+        ];
 
         $this->actingAs($user);
 
@@ -146,6 +156,9 @@ class AttendanceListTest extends TestCase
         ]);
 
         $this->actingAs($user);
+
+        $listResponse = $this->get(route('attendance.index'));
+        $listResponse->assertSee('詳細');
 
         $response = $this->get(route('attendance.show', $attendance->id));
 

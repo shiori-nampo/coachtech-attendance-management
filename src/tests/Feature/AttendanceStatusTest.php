@@ -7,6 +7,7 @@ use Illuminate\Foundation\Testing\WithFaker;
 use Tests\TestCase;
 use App\Models\User;
 use App\Models\Attendance;
+use Carbon\Carbon;
 
 class AttendanceStatusTest extends TestCase
 {
@@ -16,6 +17,11 @@ class AttendanceStatusTest extends TestCase
      *
      * @return void
      */
+    protected function setUp(): void
+    {
+        parent::setUp();
+        Carbon::setTestNow(Carbon::create(2026, 2, 26, 10, 30, 0));
+    }
     public function test_status_is_before_work()
     {
         $user = User::factory()->create();
@@ -23,6 +29,7 @@ class AttendanceStatusTest extends TestCase
 
         $response = $this->get('/attendance');
 
+        $response->assertStatus(200);
         $response->assertSee('勤務外');
     }
 
@@ -40,6 +47,7 @@ class AttendanceStatusTest extends TestCase
 
         $response = $this->get('/attendance');
 
+        $response->assertStatus(200);
         $response->assertSee('出勤中');
     }
 
@@ -61,6 +69,7 @@ class AttendanceStatusTest extends TestCase
 
         $response = $this->get('/attendance');
 
+        $response->assertStatus(200);
         $response->assertSee('休憩中');
     }
 
@@ -79,6 +88,7 @@ class AttendanceStatusTest extends TestCase
 
         $response = $this->get('/attendance');
 
+        $response->assertStatus(200);
         $response->assertSee('退勤済');
     }
 }

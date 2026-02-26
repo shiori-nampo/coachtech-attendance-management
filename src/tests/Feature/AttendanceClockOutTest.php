@@ -30,13 +30,17 @@ class AttendanceClockOutTest extends TestCase
 
         $this->actingAs($user);
 
-        $response = $this->post(route('attendance.store'),[
+        $response = $this->get(route('attendance.create'));
+        $response->assertSee('退勤');
+
+        $this->post(route('attendance.store'),[
             'action' => 'clock_out',
         ]);
 
-        $this->assertNotNull(
-            $attendance->fresh()->clock_out
-        );
+        $response = $this->get(route('attendance.create'));
+        $response->assertSee('退勤済');
+
+        $this->assertNotNull($attendance->fresh()->clock_out);
     }
 
     public function test_clock_out_time_is_displayed_on_attendance_list()
@@ -45,14 +49,11 @@ class AttendanceClockOutTest extends TestCase
 
         $this->actingAs($user);
 
-        $attendance = Attendance::factory()->create([
-            'user_id' => $user->id,
-            'work_date' => today(),
-            'clock_in' => now()->subHours(3),
-            'clock_out' => null,
+        $this->post(route('attendance.store'), [
+            'action' => 'clock_in',
         ]);
 
-        $this->post(route('attendance.store'),[
+        $this->post(route('attendance.store'), [
             'action' => 'clock_out',
         ]);
 

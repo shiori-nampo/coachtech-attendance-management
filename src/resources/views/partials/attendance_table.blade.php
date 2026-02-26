@@ -30,7 +30,11 @@
         <td class="attendance-content__data">{{ $attendance->working_time_formatted ?? '-' }}</td>
         <td class="attendance-content__data">
           @if ($attendance)
-            <a class="detail-btn" href="{{ route('attendance.show', $attendance->id) }}">詳細</a>
+            @if (auth()->user()->is_admin)
+            <a class="detail-btn" href="{{ route('admin.show',  $attendance->id) }}">詳細</a>
+            @else
+            <a class="detail-btn" href="{{ route('attendance.show',  $attendance->id) }}">詳細</a>
+            @endif
           @endif
         </td>
       </tr>

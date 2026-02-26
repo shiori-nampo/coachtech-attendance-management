@@ -51,10 +51,6 @@ class LoginRequest extends FortifyLoginRequest
                 $validator->errors()->add('email', 'ログイン情報が登録されていません');
                 return;
             }
-
-            if (!$this->is('admin/*') && $user->is_admin) {
-                $validator->errors()->add('email', 'ログイン情報が登録されていません');
-            }
         });
     }
 }

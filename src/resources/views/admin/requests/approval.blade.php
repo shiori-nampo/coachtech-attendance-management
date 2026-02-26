@@ -11,6 +11,7 @@
     <h1 class="approval-content__heading"><span class="approval-content__bar"></span>勤怠詳細</h1>
 
     @php
+      $requested = $application->requested_data;
       $breaks = $requested['breaks'] ?? [];
     @endphp
 

@@ -17,9 +17,19 @@ class AttendanceClockInTest extends TestCase
      *
      * @return void
      */
+    protected function setUp(): void
+    {
+        parent::setUp();
+        Carbon::setTestNow(Carbon::create(2026, 2, 26, 10, 30, 0));
+    }
+    protected function tearDown(): void
+    {
+        Carbon::setTestNow();
+        parent::tearDown();
+    }
+
     public function test_user_can_clock_in()
     {
-        Carbon::setTestNow(Carbon::create(2026, 2, 22, 9, 30, 0));
 
         $user = User::factory()->create();
         $this->actingAs($user);
@@ -37,20 +47,19 @@ class AttendanceClockInTest extends TestCase
 
         $this->assertDatabaseHas('attendances', [
             'user_id' => $user->id,
-            'work_date' => now()->toDateString(),
+            'work_date' => now()->startOfDay()->toDateTimeString(),
         ]);
 
     }
 
     public function test_user_cannot_clock_in_twice()
     {
-        Carbon::setTestNow(Carbon::create(2026, 2, 22, 9, 30, 0));
 
         $user = User::factory()->create();
 
         Attendance::create([
             'user_id' => $user->id,
-            'work_date' => now()->toDateString(),
+            'work_date' => now()->toDateTimeString(),
             'clock_in' => now(),
             'clock_out' => now(),
         ]);
@@ -59,12 +68,11 @@ class AttendanceClockInTest extends TestCase
 
         $response = $this->get('/attendance');
 
-        $response->assertDontSee('出勤');
+        $response->assertDontSeeText('出勤');
     }
 
     public function test_clock_in_time_is_displayed_in_list()
     {
-        Carbon::setTestNow(Carbon::create(2026, 2, 22, 9, 30, 0));
 
         $user = User::factory()->create();
         $this->actingAs($user);
@@ -75,6 +83,6 @@ class AttendanceClockInTest extends TestCase
 
         $response = $this->get('/attendance/list');
 
-        $response->assertSee('09:30');
+        $response->assertSee('10:30');
     }
 }

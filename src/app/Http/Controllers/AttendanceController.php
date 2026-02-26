@@ -15,7 +15,7 @@ class AttendanceController extends Controller
         $user = auth()->user();
 
         $attendance = Attendance::where('user_id', $user->id)
-            ->where('work_date', Carbon::today()->toDateString())
+            ->whereDate('work_date', today())
             ->first();
 
         if (!$attendance) {
@@ -59,7 +59,7 @@ class AttendanceController extends Controller
         $today = now()->toDateString();
 
         $attendance = Attendance::where('user_id', $user->id)
-            ->where('work_date', $today)
+            ->whereDate('work_date', $today)
             ->first();
 
         if ($request->action === 'clock_in' && !$attendance) {
@@ -104,7 +104,7 @@ class AttendanceController extends Controller
         $user = auth()->user();
 
         $month = $request->get('month',now()->format('Y-m'));
-        $current = \Carbon\Carbon::createFromFormat('Y-m',$month);
+        $current = \Carbon\Carbon::createFromFormat('Y-m', $month)->startOfMonth();
 
         $dates = [];
         $start = $current->copy()->startOfMonth();
@@ -129,7 +129,8 @@ class AttendanceController extends Controller
             'dates',
             'attendances',
         ))->with('currentMonth', $current->format('Y/m'))
-          ->with('currentDate', $current);
+          ->with('currentDate', $current)
+          ->with('detailRoute', 'attendance.show');
     }
 
     public function show($id)

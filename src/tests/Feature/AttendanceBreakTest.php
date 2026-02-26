@@ -18,9 +18,19 @@ class AttendanceBreakTest extends TestCase
      *
      * @return void
      */
+    protected function setUp(): void
+    {
+        parent::setUp();
+        Carbon::setTestNow(Carbon::create(2026, 2, 22, 10, 30, 0));
+    }
+    protected function tearDown(): void
+    {
+        Carbon::setTestNow();
+        parent::tearDown();
+    }
+
     public function test_user_can_start_break()
     {
-        Carbon::setTestNow(Carbon::create(2026, 2, 22, 10, 30, 0));
 
         $user = User::factory()->create();
 
@@ -45,7 +55,6 @@ class AttendanceBreakTest extends TestCase
 
     public function test_user_can_take_multiple_breaks()
     {
-        Carbon::setTestNow(Carbon::create(2026, 2, 22, 11, 0, 0));
 
         $user = User::factory()->create();
 
@@ -66,7 +75,6 @@ class AttendanceBreakTest extends TestCase
 
     public function test_user_can_end_break()
     {
-        Carbon::setTestNow(Carbon::create(2026, 2, 22, 11, 0, 0));
 
         $user = User::factory()->create();
 
@@ -81,6 +89,7 @@ class AttendanceBreakTest extends TestCase
         $response = $this->get('/attendance');
         $response->assertSee('休憩入');
 
+        Carbon::setTestNow(Carbon::create(2026, 2, 22, 11, 0, 0));
         $this->post('/attendance', [
             'action' => 'break_start'
         ]);
@@ -89,6 +98,7 @@ class AttendanceBreakTest extends TestCase
         $response->assertSee('休憩中');
         $response->assertSee('休憩戻');
 
+        Carbon::setTestNow(Carbon::create(2026, 2, 22, 11, 15, 0));
         $this->post('/attendance', [
             'action' => 'break_end'
         ]);
@@ -96,7 +106,7 @@ class AttendanceBreakTest extends TestCase
         $this->assertDatabaseHas('break_times', [
             'attendance_id' => $attendance->id,
             'start_time' => '2026-02-22 11:00:00',
-            'finish_time' => '2026-02-22 11:00:00',
+            'finish_time' => '2026-02-22 11:15:00',
         ]);
 
         $response = $this->get('/attendance');
@@ -105,7 +115,7 @@ class AttendanceBreakTest extends TestCase
 
     public function test_user_can_repeat_break_cycle()
     {
-        Carbon::setTestNow(Carbon::create(2026, 2, 22, 11, 0, 0));
+
 
         $user = User::factory()->create();
 
@@ -117,12 +127,16 @@ class AttendanceBreakTest extends TestCase
 
         $this->actingAs($user);
 
+        Carbon::setTestNow(Carbon::create(2026, 2, 22, 10, 30));
         $this->post('/attendance', ['action' => 'break_start']);
+
+        Carbon::setTestNow(Carbon::create(2026, 2, 22, 10, 45));
         $this->post('/attendance', ['action' => 'break_end']);
 
         $response = $this->get('/attendance');
         $response->assertSee('休憩入');
 
+        Carbon::setTestNow(Carbon::create(2026, 2, 22, 11, 0));
         $this->post('/attendance', [
             'action' => 'break_start'
         ]);
@@ -138,7 +152,6 @@ class AttendanceBreakTest extends TestCase
     {
         $user = User::factory()->create();
 
-        Carbon::setTestNow(Carbon::create(2026, 2, 22, 11, 0, 0));
 
         $attendance = Attendance::create([
             'user_id' => $user->id,

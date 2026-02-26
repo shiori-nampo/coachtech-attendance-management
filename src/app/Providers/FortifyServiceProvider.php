@@ -50,14 +50,23 @@ class FortifyServiceProvider extends ServiceProvider
     });
 
     Fortify::authenticateUsing(function (CustomLoginRequest $request) {
+        $user = \App\Models\User::where('email', $request->email)->first();
 
-        if (Auth::attempt($request->only('email','password'))) {
-            return Auth::user();
+        if (!$user || !\Illuminate\Support\Facades\Hash::check($request->password, $user->password)) {
+            return null;
         }
 
-        throw ValidationException::withMessages([
-            'email' => 'ログイン情報が登録されていません',
-        ]);
+        $isAdminForm = str_starts_with($request->path(), 'admin');
+
+        if ($isAdminForm && !$user->is_admin) {
+            return null;
+        }
+
+        if (!$isAdminForm && $user->is_admin) {
+            return null;
+        }
+
+        return $user;
     });
 
     }
