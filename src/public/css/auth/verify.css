@@ -30,6 +30,7 @@
 
 
 .email-content__message {
-  margin-bottom: 30px;
+  margin-top: 20px;
   color: red;
+  font-size: 16px;
 }

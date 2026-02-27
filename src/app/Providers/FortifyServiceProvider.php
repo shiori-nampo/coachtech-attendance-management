@@ -56,13 +56,7 @@ class FortifyServiceProvider extends ServiceProvider
             return null;
         }
 
-        $isAdminForm = str_starts_with($request->path(), 'admin');
-
-        if ($isAdminForm && !$user->is_admin) {
-            return null;
-        }
-
-        if (!$isAdminForm && $user->is_admin) {
+        if ($request->routeIs('admin.*') && !$user->is_admin) {
             return null;
         }
 

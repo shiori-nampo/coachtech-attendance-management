@@ -47,23 +47,23 @@ class AdminRequestController extends Controller
         $attendance = $application->attendance;
 
         $attendance->update([
-            'clock_in' => $requested['clock_in'] ?? $attendance->clock_in,
-            'clock_out' => $requested['clock_out'] ?? $attendance->clock_out,
+            'clock_in' => Carbon::parse(Carbon::parse($attendance->work_date)->format('Y-m-d') . ' ' .  $requested['clock_in']),
+            'clock_out' => Carbon::parse(Carbon::parse($attendance->work_date)->format('Y-m-d') . ' ' . $requested['clock_out']),
         ]);
 
         $breaks = $requested['breaks'] ?? [];
 
         if (isset($breaks[0])) {
             $attendance->update([
-                'break_start' => $breaks[0]['start'],
-                'break_end' => $breaks[0]['end'],
+                'break_start' => Carbon::parse(Carbon::parse($attendance->work_date)->format('Y-m-d') . ' ' . $breaks[0]['start']),
+                'break_end' => Carbon::parse(Carbon::parse($attendance->work_date)->format('Y-m-d') . ' ' . $breaks[0]['end']),
             ]);
         }
 
         if(isset($breaks[1])) {
             $attendance->update([
-                'break2_start' => $breaks[1]['start'],
-                'break2_end' => $breaks[1]['end'],
+                'break2_start' => Carbon::parse(Carbon::parse($attendance->work_date) . ' ' . $breaks[1]['start']),
+                'break2_end' => Carbon::parse(Carbon::parse($attendance->work_date) . ' ' . $breaks[1]['end']),
             ]);
         }
 

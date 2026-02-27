@@ -17,6 +17,7 @@
 
 .login-form__group {
   margin-bottom: 50px;
+  position: relative;
 }
 
 .login-form__label {
@@ -53,6 +54,8 @@
 }
 
 .login-form__error {
+  position: absolute;
   color:red;
   font-size: 16px;
+  min-height: 18px;
 }

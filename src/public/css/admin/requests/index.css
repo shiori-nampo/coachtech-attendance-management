@@ -59,6 +59,7 @@
 .request-content__table {
   width: 100%;
   border-collapse: collapse;
+  table-layout: fixed;
 }
 
 .request-content__row {
@@ -80,10 +81,22 @@
   color: #676771;
   text-align: center;
   padding: 3px 16px;
+  word-break: break-word;
+  white-space: nowrap;
+
 }
 
 .request-content__link {
   text-decoration: none;
   color: #000;
   font-weight: bold;
+}
+
+@media(max-width:850px) {
+  .request-content__data {
+  font-size: 12px;
+  color: #676771;
+  text-align: center;
+  padding: 3px 16px;
+}
 }

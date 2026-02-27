@@ -80,10 +80,30 @@
   color: #676771;
   text-align: center;
   padding: 3px 16px;
+  white-space: nowrap;
 }
+
 
 .request-form__detail {
   text-decoration: none;
   color: #000;
   font-weight: bold;
+}
+
+@media(max-width:850px) {
+  .request-form__header,
+  .request-form__data {
+  padding: 3px 8px;
+  font-size: 12px;
+  }
+
+  .request-form__table {
+    table-layout: fixed;
+    width: 100%;
+  }
+
+  .request-form__detail {
+    display: inline-block;
+    max-width: 100%;
+  }
 }

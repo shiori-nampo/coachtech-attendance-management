@@ -165,8 +165,8 @@ class AdminApplicationTest extends TestCase
 
         $this->assertDatabaseHas('attendances', [
             'id' => $attendance->id,
-            'clock_in' => '10:00',
-            'clock_out' => '19:00',
+            'clock_in' => Carbon::parse($attendance->work_date)->setTime(10, 0),
+            'clock_out' => Carbon::parse($attendance->work_date)->setTime(19, 0),
         ]);
     }
 }

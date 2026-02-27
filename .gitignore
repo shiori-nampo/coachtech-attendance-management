@@ -5,6 +5,8 @@
 /src/vendor
 /src/.env
 /src/.env.backup
+/src/.env.testing
+/src/.env*
 /src/.phpunit.result.cache
 npm-debug.log
 yarn-error.log

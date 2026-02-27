@@ -36,9 +36,9 @@
               </div>
             @else
               <div class="input-group">
-                <span class="detail-form__text left-text">{{ $attendance->clock_in->format('H:i') }}</span>
+                <span class="detail-form__text-left">{{ $attendance->clock_in->format('H:i') }}</span>
                 <span class="time-bar">~</span>
-                <span class="detail-form__text right-text">{{ optional($attendance->clock_out)->format('H:i') }}</span>
+                <span class="detail-form__text-right">{{ optional($attendance->clock_out)->format('H:i') }}</span>
               </div>
             @endif
 
@@ -70,15 +70,15 @@
               </div>
             @elseif ($attendance->application && $requestedFirstBreak)
               <div class="input-group">
-                <span class="detail-form__text">{{ $requestedFirstBreak['start'] ?? '' }}</span>
+                <span class="detail-form__text-left">{{ $requestedFirstBreak['start'] ?? '' }}</span>
                 <span class="time-bar">~</span>
-                <span class="detail-form__text">{{ $requestedFirstBreak['end'] ?? '' }}</span>
+                <span class="detail-form__text-right">{{ $requestedFirstBreak['end'] ?? '' }}</span>
               </div>
             @elseif ($firstBreak)
               <div class="input-group">
-                <span class="detail-form__text">{{ $firstBreak->start_time->format('H:i') }}</span>
+                <span class="detail-form__tex-left">{{ $firstBreak->start_time->format('H:i') }}</span>
                 <span class="time-bar">~</span>
-                <span class="detail-form__text">{{ $firstBreak->finish_time->format('H:i') }}</span>
+                <span class="detail-form__text-right">{{ $firstBreak->finish_time->format('H:i') }}</span>
               </div>
             @else
             <span>-</span>
@@ -112,15 +112,15 @@
             </div>
             @elseif ($attendance->application && $requestedSecondBreak)
               <div class="input-group">
-                <span class="detail-form__text">{{ $requestedSecondBreak['start'] ?? '' }}</span>
+                <span class="detail-form__text-left">{{ $requestedSecondBreak['start'] ?? '' }}</span>
                 <span class="time-bar">~</span>
-                <span class="detail-form__text">{{ $requestedSecondBreak['end'] ?? '' }}</span>
+                <span class="detail-form__text-right">{{ $requestedSecondBreak['end'] ?? '' }}</span>
               </div>
             @elseif ($secondBreak)
               <div class="input-group">
-                <span class="detail-form__text">{{ $secondBreak->start_time->format('H:i') }}</span>
+                <span class="detail-form__text-left">{{ $secondBreak->start_time->format('H:i') }}</span>
                 <span class="time-bar">~</span>
-                <span class="detail-form__text">{{ $secondBreak->finish_time->format('H:i') }}</span>
+                <span class="detail-form__text-right">{{ $secondBreak->finish_time->format('H:i') }}</span>
               </div>
             @else
               <span>-</span>

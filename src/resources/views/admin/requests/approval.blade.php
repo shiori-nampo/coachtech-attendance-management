@@ -36,9 +36,9 @@
           @endphp
 
             <div class="approval-content__time">
-              <span class="approval-content__input input-left">{{ $requested['clock_in'] ?? '' }}</span>
+              <span class="approval-content__input input-left">{{ isset($requested['clock_in']) ? \Carbon\Carbon::parse($requested['clock_in'])->format('H:i') : '' }}</span>
               <span class="time-bar">~</span>
-              <span class="approval-content__input input-right">{{ $requested['clock_out'] ?? '' }}</span>
+              <span class="approval-content__input input-right">{{ isset($requested['clock_out']) ? \Carbon\Carbon::parse($requested['clock_out'])->format('H:i') : '' }}</span>
             </div>
           </td>
         </tr>
@@ -52,10 +52,10 @@
 
             @if ($break1)
               <span class="approval-content__input input-left">
-                {{ $break1['start'] }}</span>
+                {{ isset($break1['start']) ? \Carbon\Carbon::parse($break1['start'])->format('H:i') : '' }}</span>
               <span class="time-bar">~</span>
               <span class="approval-content__input input-right">
-                {{ $break1['end'] }}</span>
+                {{ isset($break1['end']) ? \Carbon\Carbon::parse($break1['end'])->format('H:i') : '' }}</span>
             @endif
             </div>
           </td>
@@ -70,10 +70,10 @@
 
             @if ($break2)
               <span class="approval-content__input input-left">
-                {{ $break2['start'] }}</span>
+                {{ isset($break2['start']) ? \Carbon\Carbon::parse($break2['start'])->format('H:i') : '' }}</span>
               <span class="time-bar">~</span>
               <span class="approval-content__input input-right">
-                {{ $break2['end'] }}</span>
+                {{ isset($break2['end']) ? \Carbon\Carbon::parse($break2['end'])->format('H:i') : '' }}</span>
             @endif
             </div>
           </td>
