@@ -129,19 +129,21 @@ class AdminStaffListTest extends TestCase
 
     public function test_admin_can_navigate_to_attendance_detail()
     {
+        Carbon::setTestNow(Carbon::create(2026, 2, 10));
         $admin = User::factory()->create(['is_admin' => true]);
         $user = User::factory()->create();
 
         $attendance = Attendance::factory()->create([
             'user_id' => $user->id,
-            'work_date' => now()->toDateString(),
+            'work_date' => now()->startOfMonth()->addDay()->format('Y-m-d'),
             'clock_in' => now()->setTime(9, 0),
             'clock_out' => now()->setTime(18, 0),
         ]);
 
         $this->actingAs($admin);
 
-        $response = $this->get(route('staff.show', ['id' => $user->id]));
+        $response = $this->get(route('staff.show', ['id' => $user->id, 'month' => now()->format('Y-m'),
+    ]));
         $response->assertStatus(200);
 
         $response->assertSee(route('admin.show', $attendance->id), false);

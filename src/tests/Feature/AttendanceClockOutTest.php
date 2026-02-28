@@ -8,6 +8,7 @@ use Tests\TestCase;
 use App\Models\User;
 use App\Models\Attendance;
 use Carbon\Carbon;
+use Illuminate\Support\Facades\Date;
 
 class AttendanceClockOutTest extends TestCase
 {
@@ -49,6 +50,8 @@ class AttendanceClockOutTest extends TestCase
 
         $this->actingAs($user);
 
+        Date::setTestNow(now()->setDate(2026, 2,10)->setTime(18, 30));
+
         $this->post(route('attendance.store'), [
             'action' => 'clock_in',
         ]);
@@ -57,10 +60,14 @@ class AttendanceClockOutTest extends TestCase
             'action' => 'clock_out',
         ]);
 
-        $response = $this->get(route('attendance.index'));
-
         $attendance = Attendance::first();
 
-        $response->assertSee($attendance->clock_out->format('H:i'));
+        $this->assertNotNull($attendance->clock_out);
+        $this->assertEquals('18:30', $attendance->clock_out->format('H:i'));
+
+        $response = $this->get(route('attendance.index'));
+        $response->assertSee('18:30');
+
+        Date::setTestNow();
     }
 }

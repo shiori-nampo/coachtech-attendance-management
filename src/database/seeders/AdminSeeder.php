@@ -18,7 +18,7 @@ class AdminSeeder extends Seeder
         User::factory()->create([
             'name' => '管理者',
             'email' => 'admin@test.com',
-            'password' => Hash::make('password'),
+            'password' => Hash::make('coachtech'),
             'is_admin' => true,
         ]);
     }

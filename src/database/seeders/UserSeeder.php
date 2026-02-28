@@ -18,49 +18,49 @@ class UserSeeder extends Seeder
         User::factory()->create([
             'name' => '山田太郎',
             'email' => 'user1@test.com',
-            'password' => Hash::make('password'),
+            'password' => Hash::make('coachtech'),
             'is_admin' => false,
         ]);
 
         User::factory()->create([
             'name' => '佐藤花子',
             'email' => 'user2@test.com',
-            'password' => Hash::make('password'),
+            'password' => Hash::make('coachtech'),
             'is_admin' => false,
         ]);
 
         User::factory()->create([
             'name' => '鈴木次郎',
             'email' => 'user3@test.com',
-            'password' => Hash::make('password'),
+            'password' => Hash::make('coachtech'),
             'is_admin' => false,
         ]);
 
         User::factory()->create([
             'name' => '斎藤三郎',
             'email' => 'user4@test.com',
-            'password' => Hash::make('password'),
+            'password' => Hash::make('coachtech'),
             'is_admin' => false,
         ]);
 
         User::factory()->create([
             'name' => '山田雄介',
             'email' => 'user5@test.com',
-            'password' => Hash::make('password'),
+            'password' => Hash::make('coachtech'),
             'is_admin' => false,
         ]);
 
         User::factory()->create([
             'name' => '田中華子',
             'email' => 'user6@test.com',
-            'password' => Hash::make('password'),
+            'password' => Hash::make('coachtech'),
             'is_admin' => false,
         ]);
 
         User::factory()->create([
             'name' => '高橋悠一',
             'email' => 'user7@test.com',
-            'password' => Hash::make('password'),
+            'password' => Hash::make('coachtech'),
             'is_admin' => false,
         ]);
     }

@@ -15,8 +15,8 @@ class AttendanceFactory extends Factory
     {
         return [
             'work_date' => now()->toDateString(),
-            'clock_in' => '09:00:00',
-            'clock_out' => '18:00:00',
+            'clock_in' => now()->copy()->setTime(9, 0),
+            'clock_out' => now()->copy()->setTime(18, 0),
             'remarks' => null,
         ];
     }

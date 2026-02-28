@@ -75,29 +75,29 @@ MAIL_FROM_NAME="coachtech-attendance-management"
 ## テストアカウント
 ## 管理者ユーザー
 email: admin@test.com
-password: password
+password: coachtech
 
 ## 一般ユーザー
 email: user1@test.com
-password: password
+password: coachtech
 
 email: user2@test.com
-password: password
+password: coachtech
 
 email: user3@test.com
-password: password
+password: coachtech
 
 email: user4@test.com
-password: password
+password: coachtech
 
 email: user5@test.com
-password: password
+password: coachtech
 
 email: user6@test.com
-password: password
+password: coachtech
 
 email: user7@test.com
-password: password
+password: coachtech
 
 
 ## 実装機能一覧

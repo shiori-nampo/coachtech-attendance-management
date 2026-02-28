@@ -14,7 +14,6 @@ class BreakTimeFactory extends Factory
     public function definition()
     {
         return [
-            'attendance_id' => \App\Models\Attendance::factory(),
             'start_time' => now()->setTime(12, 0, 0),
             'finish_time' => now()->setTime(13, 0, 0),
         ];

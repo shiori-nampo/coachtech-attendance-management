@@ -33,11 +33,17 @@ class AttendanceSeeder extends Seeder
                     continue;
                 }
 
-                Attendance::factory()->create([
+            $attendance = Attendance::factory()->create([
                     'user_id' => $user->id,
                     'work_date' => $workDate->toDateString(),
                     'clock_in' => $workDate->copy()->setTime(9,0),
                     'clock_out' => $workDate->copy()->setTime(18,0),
+                ]);
+
+                \App\Models\BreakTime::factory()->create([
+                    'attendance_id' => $attendance->id,
+                    'start_time' => $workDate->copy()->setTime(12,0),
+                    'finish_time' => $workDate->copy()->setTime(13,0),
                 ]);
             }
 
