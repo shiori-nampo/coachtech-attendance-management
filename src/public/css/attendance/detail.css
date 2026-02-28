@@ -55,6 +55,7 @@
   align-items: center;
   gap: 8px;
   width: 100%;
+  position: relative;
 }
 
 .detail-form__name {
@@ -172,6 +173,7 @@
 .detail-form__error {
   color: red;
   font-size: 10px;
+  position: absolute;
 }
 
 .detail-form__message {
